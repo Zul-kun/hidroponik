@@ -1,0 +1,981 @@
+/*login dan registrasi*/
+/* Auth Pages Styling - Updated Color Scheme */
+.bg-gradient-auth {
+background: linear-gradient(135deg, #1a936f 0%, #88d498 100%);
+min-height: 100vh;
+}
+
+.auth-card {
+border-radius: 1rem;
+border: none;
+box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+backdrop-filter: blur(10px);
+background: rgba(255, 255, 255, 0.98);
+transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+transform: translateY(-5px);
+}
+
+.auth-logo {
+display: block;
+margin: 0 auto 2rem;
+max-height: 80px;
+transition: transform 0.3s ease;
+}
+
+.auth-logo:hover {
+transform: scale(1.05);
+}
+
+.auth-title {
+text-align: center;
+margin-bottom: 2rem;
+font-weight: 600;
+color: #2b2d42;
+position: relative;
+}
+
+.auth-title::after {
+content: '';
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+width: 50px;
+height: 3px;
+background: linear-gradient(45deg, #2a9d8f, #264653);
+border-radius: 2px;
+}
+
+.auth-form .input-group {
+margin-bottom: 1.5rem;
+transition: all 0.3s ease;
+}
+
+.auth-form .input-group:focus-within {
+transform: translateY(-2px);
+}
+
+.form-control-icon {
+border-left: 0;
+padding-left: 0;
+border-radius: 0 0.5rem 0.5rem 0;
+transition: all 0.3s ease;
+border: 2px solid #e9ecef;
+}
+
+.form-control-icon:focus {
+box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+border-color: #2a9d8f;
+}
+
+.input-group-text {
+background: linear-gradient(45deg, #2a9d8f, #264653);
+border: none;
+color: white;
+border-radius: 0.5rem 0 0 0.5rem;
+transition: all 0.3s ease;
+}
+
+.input-group:focus-within .input-group-text {
+background: linear-gradient(45deg, #264653, #2a9d8f);
+}
+
+.password-toggle-icon {
+cursor: pointer;
+background: linear-gradient(45deg, #2a9d8f, #264653);
+border: none;
+border-radius: 0 0.5rem 0.5rem 0;
+color: white;
+transition: all 0.3s ease;
+}
+
+.password-toggle-icon:hover {
+background: linear-gradient(45deg, #264653, #2a9d8f);
+}
+
+/* Updated Register Button */
+.btn-custom-register {
+background: linear-gradient(45deg, #2a9d8f, #264653);
+border: none;
+color: white;
+padding: 12px 24px;
+font-weight: 600;
+letter-spacing: 0.5px;
+transition: all 0.3s ease;
+border-radius: 8px;
+position: relative;
+overflow: hidden;
+}
+
+.btn-custom-register:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(42, 157, 143, 0.3);
+background: linear-gradient(45deg, #264653, #2a9d8f);
+color: white;
+}
+
+.btn-custom-register::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.btn-custom-register:hover::before {
+left: 100%;
+}
+
+.alert-auth {
+border-radius: 0.75rem;
+border: none;
+border-left: 4px solid #e63946;
+}
+
+.auth-link {
+color: #2a9d8f;
+text-decoration: none;
+font-weight: 500;
+transition: all 0.3s ease;
+}
+
+.auth-link:hover {
+color: #264653;
+text-decoration: none;
+}
+
+/* Form elements */
+.form-check-input:checked {
+background-color: #2a9d8f;
+border-color: #2a9d8f;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+.auth-card {
+margin: 1rem;
+}
+
+.auth-logo {
+max-height: 60px;
+margin-bottom: 1.5rem;
+}
+}
+
+/* Animation */
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+
+}
+
+/* FIXED: Login Button Styling */
+.btn-auth {
+background: linear-gradient(45deg, #2a9d8f, #264653);
+border: none;
+color: white;
+padding: 12px 24px;
+font-weight: 600;
+border-radius: 8px;
+transition: all 0.3s ease;
+width: 100%;
+position: relative;
+overflow: hidden;
+}
+
+.btn-auth:hover {
+background: linear-gradient(45deg, #264653, #2a9d8f);
+transform: translateY(-2px);
+box-shadow: 0 8px 20px rgba(42, 157, 143, 0.3);
+color: white;
+}
+
+.btn-auth::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+transition: left 0.5s;
+}
+
+.btn-auth:hover::before {
+left: 100%;
+}
+
+.form-control {
+border: 2px solid #e9ecef;
+padding: 12px 15px;
+transition: all 0.3s ease;
+}
+
+.form-check-label {
+color: #495057;
+font-weight: 500;
+}
+
+/* Loading state for buttons */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/*User_dashboard*/
+.pump-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.pump-card .btn-light {
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pump-card .btn-light:hover {
+    transform: scale(1.05);
+}
+
+/* Sidebar User */
+.sidebar-user {
+    background: linear-gradient(180deg, #2a9d8f 0%, #264653 100%);
+}
+
+.sidebar-user .nav-item.active > a {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    margin: 0 10px;
+}
+
+.sidebar-user .nav-item a {
+    color: rgba(255,255,255,0.8);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 2px 10px;
+}
+
+.sidebar-user .nav-item a:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+
+/* Table Styling */
+.table-responsive {
+    border-radius: 10px;
+}
+
+.table th {
+    background: linear-gradient(45deg, #2a9d8f, #264653);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Badge Styling */
+.badge {
+    font-size: 0.75em;
+    padding: 0.5em 0.75em;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    background: white;
+    border-bottom: 2px solid #e9ecef;
+    border-radius: 15px 15px 0 0 !important;
+    padding: 1.25rem;
+}
+
+.card-title {
+    color: #2b2d42;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pump-card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2a9d8f;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-on {
+    background-color: #28a745;
+}
+
+.status-off {
+    background-color: #dc3545;
+}
+
+/* Profile related styles */
+.profile-edit-photo {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: cover;
+    border: 3px solid #2a9d8f;
+}
+
+#photoPreview {
+    transition: all 0.3s ease;
+}
+
+#photoPreview:hover {
+    transform: scale(1.05);
+}
+
+/* Form styles for profile edit */
+.form-control:focus {
+    border-color: #2a9d8f;
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #2a9d8f, #264653);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #264653, #2a9d8f);
+    transform: translateY(-2px);
+}
+
+/*User_jadwal*/
+/* Custom Toast Styles - Sesuai Tema */
+.toast-custom {
+    background: linear-gradient(135deg, #4a90e2 0%, #1e3a5f 100%);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    color: white;
+}
+
+.toast-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border-left: 4px solid #1e7e34;
+}
+
+.toast-error {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border-left: 4px solid #bd2130;
+}
+
+.toast-info {
+    background: linear-gradient(135deg, #4a90e2 0%, #1e3a5f 100%);
+    color: white;
+    border-left: 4px solid #2c5282;
+}
+
+.toast-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+    color: #212529;
+    border-left: 4px solid #e0a800;
+}
+
+.toast-header-custom {
+    background: rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    color: inherit;
+    font-weight: 600;
+}
+
+/* Custom Badge Styles - Sesuai Tema */
+.badge-active {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    padding: 0.5em 0.8em;
+    border-radius: 20px;
+    font-weight: 500;
+    border: none;
+}
+
+.badge-inactive {
+    background: linear-gradient(45deg, #6c757d, #adb5bd);
+    color: white;
+    padding: 0.5em 0.8em;
+    border-radius: 20px;
+    font-weight: 500;
+    border: none;
+}
+
+/* Custom Button Styles - Sesuai Tema */
+.btn-add {
+    background: linear-gradient(45deg, #4a90e2, #1e3a5f);
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+    background: linear-gradient(45deg, #1e3a5f, #4a90e2);
+}
+
+.btn-delete {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220,53,69,0.4);
+    background: linear-gradient(45deg, #c82333, #dc3545);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #4a90e2 0%, #1e3a5f 100%) !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* Table Improvements - Sesuai Tema */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(74, 144, 226, 0.05);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(74, 144, 226, 0.1);
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+.table-dark {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+    border: none;
+}
+
+.form-label {
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Breadcrumb Styles */
+.breadcrumbs {
+    background: transparent;
+    padding: 0;
+}
+
+.breadcrumbs .nav-item a {
+    color: #4a90e2;
+    text-decoration: none;
+}
+
+.breadcrumbs .nav-item a:hover {
+    color: #1e3a5f;
+    text-decoration: underline;
+}
+
+/* Page Header */
+.page-header h3 {
+    color: #1e3a5f;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* Badge Colors */
+.badge.bg-primary {
+    background: linear-gradient(45deg, #4a90e2, #1e3a5f) !important;
+    border: none;
+}
+
+/* Modal Confirm Styles */
+.modal-confirm .icon-box {
+    background: #4a90e2;
+}
+
+.modal-confirm.modal-success .icon-box {
+    background: #28a745;
+}
+
+/* Progress bar untuk toast */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+    width: 100%;
+    border-radius: 0 0 12px 12px;
+}
+
+.toast-progress-bar {
+    height: 100%;
+    background: rgba(255,255,255,0.7);
+    border-radius: 0 0 12px 12px;
+    transition: width linear;
+}
+
+/* Empty State */
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Select Dropdown Styling */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .toast-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .btn-delete {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/*User_Riwayat*/
+/* Additional User Page Styles */
+
+.bg-info {
+    background: linear-gradient(45deg, #17a2b8, #138496) !important;
+}
+
+.bg-success {
+    background: linear-gradient(45deg, #28a745, #218838) !important;
+}
+
+.bg-danger {
+    background: linear-gradient(45deg, #dc3545, #c82333) !important;
+}
+
+.bg-primary {
+    background: linear-gradient(45deg, #2a9d8f, #264653) !important;
+}
+
+/* Filter form improvements */
+.card .card-header {
+    background: white;
+    border-bottom: 2px solid #e9ecef;
+    padding: 1.25rem;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background: linear-gradient(45deg, #218838, #1e9e8a);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* Alert improvements */
+.alert {
+    border: none;
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+.alert-info {
+    border-left-color: #17a2b8;
+    background: rgba(23, 162, 184, 0.1);
+}
+
+.alert-secondary {
+    border-left-color: #6c757d;
+    background: rgba(108, 117, 125, 0.1);
+}
+
+.alert-warning {
+    border-left-color: #ffc107;
+    background: rgba(255, 193, 7, 0.1);
+}
+
+/* Empty state styling */
+.text-center.py-5 {
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.text-center.py-5 .fa-4x {
+    opacity: 0.7;
+}
+
+/* Tooltip improvements */
+.tooltip {
+    font-size: 0.875rem;
+}
+
+.tooltip .tooltip-inner {
+    background: #2b2d42;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+/* Responsive table improvements */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 8px 10px;
+    }
+    
+    .badge {
+        font-size: 0.7em;
+        padding: 0.4em 0.6em;
+    }
+}
+
+/*User_Edit*/
+/* Profile Modal Styles */
+.profile-modal-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #2a9d8f;
+}
+
+.avatar-img {
+    object-fit: cover;
+}
+
+.avatar-sm {
+    width: 40px;
+    height: 40px;
+}
+
+.avatar-lg {
+    width: 80px;
+    height: 80px;
+}
+
+/* Dropdown user styles */
+.dropdown-user {
+    min-width: 280px;
+}
+
+.user-box {
+    padding: 15px;
+    text-align: center;
+}
+
+.user-box .u-text h4 {
+    margin: 10px 0 5px 0;
+    color: #2b2d42;
+}
+
+.user-box .u-text p {
+    margin-bottom: 10px;
+    color: #6c757d;
+}
+
+/* Modal enhancements */
+.modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    border-bottom: 2px solid #e9ecef;
+    background: linear-gradient(45deg, #2a9d8f, #264653);
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.list-group-item {
+    border: none;
+    padding: 12px 0;
+    background: transparent;
+}
+
+.list-group-item:not(:last-child) {
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .profile-modal-photo {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .user-box {
+        padding: 10px;
+    }
+    
+    .dropdown-user {
+        min-width: 250px;
+    }
+}
+
+/* Fix untuk modal backdrop */
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+.modal {
+    z-index: 1050 !important;
+}
+
+/* Pastikan body kembali normal saat modal tertutup */
+body.modal-open {
+    overflow: auto !important;
+    padding-right: 0 !important;
+}
+
+/*pompa*/
+/* Tambahkan di file style.css atau buat inline di User_dashboard.php */
+
+/* Styling untuk kartu pompa */
+.pump-off .fa-water,
+.pump-off .fa-recycle,
+.pump-off .fa-fish {
+    color: rgba(255,255,255,0.7);
+}
+
+.pump-on .fa-water,
+.pump-on .fa-recycle,
+.pump-on .fa-fish {
+    color: white;
+    animation: bounce 1s infinite;
+}
+
+/* Animasi untuk pompa yang nyala */
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.5); }
+    50% { box-shadow: 0 4px 25px rgba(56, 239, 125, 0.8); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Tombol toggle */
+.toggle-pump {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.toggle-pump:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.toggle-pump:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.toast {
+    min-width: 300px;
+}
+
+/* Badge styling untuk jadwal */
+
+/* Modal konfirmasi */
+.modal-confirm {
+    text-align: center;
+}
+
+.modal-confirm .icon-box i {
+    font-size: 46px;
+    color: #fff;
+}
+
+.modal-confirm .modal-title {
+    color: #000;
+    font-size: 26px;
+}
+
+.modal-confirm .modal-body {
+    padding: 20px;
+    font-size: 16px;
+}
+
+/* Pompa Card Styles */
+.pump-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.pump-on {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.pump-off {
+    border-color: #6c757d;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+}
+
+.pump-on .card-body {
+    color: #155724;
+}
+
+.pump-off .card-body {
+    color: #6c757d;
+}
+
+.pump-on i.fas {
+    color: #28a745;
+}
+
+.pump-off i.fas {
+    color: #6c757d;
+}
+
+/* Button Styles */
+.btn-toggle {
+    transition: all 0.3s ease;
+}
+
+.btn-toggle:hover {
+    transform: translateY(-2px);
+}
+
+/* Toast Styles */
+.toast-container {
+    z-index: 9999;
+}
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
